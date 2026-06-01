@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Community Hub — Events Across India</title>
+    <!-- Google Fonts Import -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎪</text></svg>">
+</head>
+<body>
+
+    <!-- Header / Navigation Section -->
+    <header id="mainHeader">
+        <div class="logo">
+            <span class="logo-icon">🎪</span>
+            <h1>Community Event Portal</h1>
+        </div>
+        
+        <!-- Navigation -->
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">🏠 Home</a></li>
+                <li><a href="register.html" class="nav-link">📝 Register</a></li>
+                <li><a href="#gallery" class="nav-link">🖼️ Gallery</a></li>
+                <li><a href="#feedback" class="nav-link">⭐ Feedback</a></li>
+                <li><a href="help.html" target="_blank" class="help-link">Help ❯</a></li>
+            </ul>
+        </nav>
+        
+        <!-- User Preferences -->
+        <div class="pref-controls">
+            <select id="prefCategory" aria-label="Preferred event category">
+                <option value="">All Events</option>
+                <option value="Tech">Tech</option>
+                <option value="Music">Music</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Conference">Conference</option>
+            </select>
+            <button id="clearPrefsBtn" class="btn-small">Clear Prefs</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Welcome Banner -->
+        <section id="home">
+            <div id="welcomeBanner">
+                <h2>Welcome to Your Local Community Hub!</h2>
+                <p>Discover <span style="color: #fbbf24; font-weight: 600;">amazing events</span> happening near you. Connect, learn, and grow with your community.</p>
+                <div class="banner-badges">
+                  <span class="highlight">✦ New events added weekly!</span>
+                  <span class="highlight">🇮🇳 Bringing India's Best Events to Your Doorstep</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events">
+            <div class="section-header gradient-bg">
+                <h2>📅 Upcoming Events in India</h2>
+            </div>
+            
+            <!-- Filter Controls -->
+            <div class="filter-bar">
+                <input type="text" id="searchInput" placeholder="🔍 Search events by name..." class="search-input">
+                <select id="categoryFilter" class="filter-select">
+                    <option value="all">All Categories</option>
+                    <option value="Tech">Tech</option>
+                    <option value="Music">Music</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Conference">Conference</option>
+                </select>
+                <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <span>Loading events...</span>
+                </div>
+            </div>
+            
+            <!-- Events Container -->
+            <div id="eventsContainer" class="events-grid"></div>
+        </section>
+
+        <!-- Image Gallery Section with Realistic Event Images -->
+        <section id="gallery">
+            <div class="section-header gradient-bg">
+                <h2>🖼️ Past Event Gallery - India</h2>
+            </div>
+            
+            <div class="gallery-container">
+                <table class="gallery-table">
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Image</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bengaluru Tech Summit 2024</strong><br>📍 Bengaluru, Karnataka</td>
+                            <td><img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?w=300&h=180&fit=crop" alt="Tech Conference" title="Tech Conference - 500+ attendees" class="gallery-img" ondblclick="enlargeImage(this)"></td>
+                            <td>🎤 Keynote speeches from industry leaders<br>👥 500+ tech enthusiasts attended<br>🤝 Amazing networking opportunities</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Goa Sunburn Festival 2024</strong><br>📍 Goa</td>
+                            <td><img src="https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?w=300&h=180&fit=crop" alt="Music Festival" title="Summer Music Fest" class="gallery-img" ondblclick="enlargeImage(this)"></td>
+                            <td>🎸 15+ live bands performed<br>🎵 3,000+ music lovers attended<br>🌮 Local food vendors</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Frontend Bootcamp Hyderabad</strong><br>📍 Hyderabad, Telangana</td>
+                            <td><img src="https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?w=300&h=180&fit=crop" alt="Coding Workshop" class="gallery-img" ondblclick="enlargeImage(this)"></td>
+                            <td>💻 50+ developers trained<br>⚛️ React, Vue, Angular mastery<br>🏆 Certificates awarded</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pune Startup Mixer</strong><br>📍 Pune, Maharashtra</td>
+                            <td><img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?w=300&h=180&fit=crop" alt="Networking" class="gallery-img" ondblclick="enlargeImage(this)"></td>
+                            <td>🤝 200+ professionals connected<br>💼 50+ startups represented</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chennai AI Conference</strong><br>📍 Chennai, Tamil Nadu</td>
+                            <td><img src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?w=300&h=180&fit=crop" alt="AI Conference" class="gallery-img" ondblclick="enlargeImage(this)"></td>
+                            <td>🤖 30+ AI experts as speakers<br>📊 Latest breakthroughs in ML</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mumbai Charity Marathon</strong><br>📍 Mumbai, Maharashtra</td>
+                            <td><img src="https://images.pexels.com/photos/235922/pexels-photo-235922.jpeg?w=300&h=180&fit=crop" alt="Marathon" class="gallery-img" ondblclick="enlargeImage(this)"></td>
+                            <td>🏃 2,500+ runners participated<br>💰 ₹25,00,000 raised for charity</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Feedback Section -->
+        <section id="feedback">
+            <div class="section-header gradient-bg">
+                <h2>⭐ Event Feedback</h2>
+            </div>
+            
+            <form id="feedbackForm" class="feedback-form">
+                <div class="form-group">
+                    <label for="feedbackName">Your Name</label>
+                    <input type="text" id="feedbackName" placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="feedbackEvent">Select Event</label>
+                    <select id="feedbackEvent"></select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Rating (1-5)</label>
+                    <div class="rating-stars">
+                        <span data-rating="1" class="star">★</span>
+                        <span data-rating="2" class="star">★</span>
+                        <span data-rating="3" class="star">★</span>
+                        <span data-rating="4" class="star">★</span>
+                        <span data-rating="5" class="star">★</span>
+                    </div>
+                    <input type="hidden" id="ratingValue" value="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="feedbackComments">Comments</label>
+                    <textarea id="feedbackComments" rows="3" placeholder="Share your experience..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn-primary">Submit Feedback</button>
+            </form>
+        </section>
+
+        <!-- News Article Section -->
+        <section id="news" class="multi-column-section">
+            <div class="section-header gradient-bg">
+                <h2>📰 Community Bulletin - India</h2>
+            </div>
+            <div class="news-columns">
+                <p><strong>🎉 Mayor's Message:</strong> Excited to announce the expansion of our community center in Bengaluru!</p>
+                <p><strong>🏆 Volunteer of the Month:</strong> Priya Sharma for organizing food drive collecting 5000+ items across Mumbai.</p>
+                <p><strong>📢 Call for Speakers:</strong> Tech Summit in Hyderabad looking for speakers. Submit by March 15th.</p>
+                <p><strong>🎨 Art in the Park:</strong> Local artists showcase every Saturday at Cubbon Park, Bengaluru.</p>
+                <p><strong>🚴 Cycle to Work Day:</strong> Join us April 22nd in Pune. First 100 get free breakfast!</p>
+                <p><strong>📚 Library Events:</strong> Weekly storytelling at Delhi Public Library.</p>
+            </div>
+        </section>
+
+        <!-- VIDEO SECTION - YouTube embeds (always reliable) -->
+        <section id="videoSection">
+            <div class="section-header gradient-bg">
+                <h2>🎬 Event Highlights</h2>
+            </div>
+
+            <div class="videos-grid">
+                <!-- Video 1 - Marathon -->
+                <div class="video-container">
+                    <h3>🏃 Mumbai Charity Marathon 2024</h3>
+                    <div class="video-embed-wrapper">
+                        <iframe
+                            src="https://www.youtube.com/embed/LXb3EKWsInQ?rel=0&modestbranding=1"
+"
+                            title="Mumbai Charity Marathon 2024 Highlights"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-caption">
+                        <p>2,500+ runners &nbsp;•&nbsp; ₹25 Lakhs raised &nbsp;•&nbsp; 50+ corporate partners</p>
+                    </div>
+                </div>
+
+                <!-- Video 2 - Tech Summit -->
+                <div class="video-container">
+                    <h3>💻 Bengaluru Tech Summit 2024</h3>
+                    <div class="video-embed-wrapper">
+                        <iframe
+                            src="https://www.youtube.com/embed/LXb3EKWsInQ?rel=0&modestbranding=1"
+                            title="Bengaluru Tech Summit 2024 Highlights"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-caption">
+                        <p>Keynote speeches &nbsp;•&nbsp; Startup pitches &nbsp;•&nbsp; Networking &nbsp;•&nbsp; Awards</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Geolocation Section -->
+        <section id="nearbyEvents">
+            <div class="section-header gradient-bg">
+                <h2>📍 Find Events Near You in India</h2>
+            </div>
+            <button id="findNearbyBtn" class="btn-primary" onclick="findNearbyEvents()">📍 Find Nearby Events</button>
+            <div id="locationResult" class="location-result"></div>
+        </section>
+        
+        <!-- View Registrations Button -->
+        <section id="viewRegistrations" style="margin: 2rem; text-align: center;">
+            <button onclick="viewAllRegistrations()" class="btn-primary" style="background: linear-gradient(90deg, #38a169, #2f855a);">
+                📋 View All Registrations
+            </button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Community Event Portal | Bringing Indian Communities Together 🇮🇳</p>
+        <p><small>Made with ❤️ for the local community across India</small></p>
+    </footer>
+
+    <!-- External JavaScript Files -->
+    <script src="mock-api.js"></script>
+    <script src="events-data.js"></script>
+    <script src="main.js"></script>
+    
+    <script src="sql-simulation.js"></script>
+</body>
+</html>

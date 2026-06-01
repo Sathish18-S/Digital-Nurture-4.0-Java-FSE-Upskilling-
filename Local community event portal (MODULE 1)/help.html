@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support | Community Event Portal</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            color: #2d3748;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        #mainHeader {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        /* Navigation */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-menu li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .nav-menu li a.active {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        /* Help Page Specific Styles */
+        .help-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .help-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .help-header h1 {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        
+        .help-header p {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .help-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .help-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        
+        .help-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .help-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+        
+        .help-card h3 {
+            font-size: 1.1rem;
+            margin: 1rem 0 0.5rem 0;
+            color: #4a5568;
+        }
+        
+        .help-card p {
+            color: #718096;
+            margin-bottom: 0.5rem;
+        }
+        
+        .help-card ul {
+            margin-left: 1.5rem;
+            color: #718096;
+        }
+        
+        .help-card li {
+            margin: 0.5rem 0;
+        }
+        
+        .faq-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .faq-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #1a1a2e;
+            text-align: center;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 0;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #2d3748;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question:hover {
+            color: #667eea;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #718096;
+            padding-top: 0;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-top: 0.5rem;
+        }
+        
+        .faq-toggle {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        .contact-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .contact-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .contact-method {
+            text-align: center;
+        }
+        
+        .contact-method .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-method h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .contact-method p {
+            opacity: 0.9;
+        }
+        
+        .back-to-home {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .back-to-home:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .help-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            #mainHeader {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        .emergency-box {
+            background: #fff5f5;
+            border-left: 4px solid #e53e3e;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 8px;
+        }
+        
+        .emergency-box p {
+            color: #c53030;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="mainHeader">
+        <div class="logo">
+            <span class="logo-icon">🎪</span>
+            <h1>Community Event Portal</h1>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="register.html">📝 Register</a></li>
+                <li><a href="index.html#gallery">🖼️ Gallery</a></li>
+                <li><a href="index.html#feedback">⭐ Feedback</a></li>
+                <li><a href="help.html" class="active">❓ Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="help-container">
+            <div class="help-header">
+                <h1>❓ How Can We Help You?</h1>
+                <p>Find answers to common questions and get support for your event registration</p>
+            </div>
+            
+            <!-- Help Cards Grid -->
+            <div class="help-grid">
+                <div class="help-card">
+                    <div class="help-icon">📝</div>
+                    <h2>Registration Help</h2>
+                    <h3>How to register for an event?</h3>
+                    <p>1. Go to the Register page</p>
+                    <p>2. Select your desired event</p>
+                    <p>3. Fill in your personal details</p>
+                    <p>4. Click "Complete Registration"</p>
+                    <h3>What happens after registration?</h3>
+                    <p>You'll receive a confirmation email with your registration ID and event details.</p>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon">🎫</div>
+                    <h2>Ticket & Payment</h2>
+                    <h3>How to pay for events?</h3>
+                    <p>Payment can be made online via credit card, debit card, UPI, or net banking after registration.</p>
+                    <h3>Cancellation Policy</h3>
+                    <p>Cancellations made 7 days before event get 100% refund. 3 days before gets 50% refund.</p>
+                    <h3>Group Discounts</h3>
+                    <p>Groups of 5+ get 15% discount. Groups of 10+ get 25% discount.</p>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon">📍</div>
+                    <h2>Event Locations</h2>
+                    <h3>Where are events held?</h3>
+                    <p>Events are held across major Indian cities including:</p>
+                    <ul>
+                        <li>Bengaluru - BIEC, Palace Grounds</li>
+                        <li>Mumbai - Jio World Centre, BKC</li>
+                        <li>Delhi - India Habitat Centre</li>
+                        <li>Chennai - Trade Centre</li>
+                        <li>Hyderabad - HITEX</li>
+                        <li>Pune - JW Marriott</li>
+                    </ul>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon">⭐</div>
+                    <h2>Feedback & Reviews</h2>
+                    <h3>How to leave feedback?</h3>
+                    <p>Scroll to the Feedback section on the homepage, select the event you attended, rate it 1-5 stars, and share your experience.</p>
+                    <h3>Can I edit my feedback?</h3>
+                    <p>Currently, feedback cannot be edited. Please contact support if you need to make changes.</p>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon">🔐</div>
+                    <h2>Account & Privacy</h2>
+                    <h3>Do I need an account?</h3>
+                    <p>No account needed! Your registration is saved in your browser's local storage.</p>
+                    <h3>Is my data secure?</h3>
+                    <p>Yes! All data is stored locally on your device. We don't share your information with third parties.</p>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon">📱</div>
+                    <h2>Technical Support</h2>
+                    <h3>Video not playing?</h3>
+                    <p>Try refreshing the page or clearing your browser cache. Videos work best on Chrome, Firefox, or Edge.</p>
+                    <h3>Events not showing?</h3>
+                    <p>Make sure JavaScript is enabled. Check that your browser date is correct.</p>
+                    <h3>Registration not saving?</h3>
+                    <p>Enable cookies and localStorage in your browser settings.</p>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h2>📋 Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What types of events are available?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We offer Tech conferences, Music festivals, Workshops, Networking events, Marathons, Yoga retreats, and Literature festivals across India.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I know if my registration was successful?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        After successful registration, you'll see a confirmation message with your Registration ID. You can also click "View All Registrations" button to see all your registrations.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I register for multiple events?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! You can register for as many events as you want. Each registration is processed separately and saved to your device.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What happens if an event is cancelled?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        If an event is cancelled, all registered users will receive email notifications and full refunds will be processed within 7 business days.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Are children allowed at events?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        It depends on the event. Music festivals and yoga retreats are family-friendly. Tech conferences are usually for ages 16+. Check each event's description for age restrictions.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How can I get a refund?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Contact our support team within 7 days of the event date. Refunds are processed based on our cancellation policy.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Section -->
+            <div class="contact-section">
+                <h2>📞 Still Need Help?</h2>
+                <p>Our support team is available 24/7 to assist you</p>
+                
+                <div class="contact-info">
+                    <div class="contact-method">
+                        <span class="icon">📧</span>
+                        <h3>Email</h3>
+                        <p>support@communityevents.in</p>
+                    </div>
+                    <div class="contact-method">
+                        <span class="icon">📞</span>
+                        <h3>Phone</h3>
+                        <p>+91 1800 123 4567</p>
+                        <p>Toll Free</p>
+                    </div>
+                    <div class="contact-method">
+                        <span class="icon">💬</span>
+                        <h3>Live Chat</h3>
+                        <p>Available 9 AM - 9 PM IST</p>
+                    </div>
+                    <div class="contact-method">
+                        <span class="icon">📱</span>
+                        <h3>WhatsApp</h3>
+                        <p>+91 98765 43210</p>
+                    </div>
+                </div>
+                
+                <div class="emergency-box">
+                    <p>🚨 For urgent issues during an event, call our on-ground support: +91 98765 43210</p>
+                </div>
+                
+                <a href="index.html" class="back-to-home">← Back to Homepage</a>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Community Event Portal | Bringing Indian Communities Together 🇮🇳</p>
+        <p><small>Made with ❤️ for the local community across India</small></p>
+    </footer>
+    
+    <script>
+        // FAQ Toggle Functionality
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+        
+        console.log("❓ Help page loaded successfully!");
+    </script>
+</body>
+</html>

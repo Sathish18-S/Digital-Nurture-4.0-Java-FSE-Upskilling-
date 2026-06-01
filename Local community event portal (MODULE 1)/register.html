@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration | Community Event Portal</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        /* Additional styles for registration page */
+        .registration-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .registration-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .registration-header h1 {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        
+        .registration-header p {
+            color: #718096;
+        }
+        
+        .selected-event-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .selected-event-info h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.5rem;
+        }
+        
+        .selected-event-info .event-detail {
+            margin: 0.25rem 0;
+            opacity: 0.9;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="mainHeader">
+        <div class="logo">
+            <span class="logo-icon">🎪</span>
+            <h1>Community Event Portal</h1>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="register.html" class="active" style="background: rgba(255,255,255,0.2);">📝 Register</a></li>
+                <li><a href="index.html#gallery">🖼️ Gallery</a></li>
+                <li><a href="index.html#feedback">⭐ Feedback</a></li>
+                <li><a href="help.html" target="_blank" class="help-link">Help ❯</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="registration-container">
+            <div class="registration-header">
+                <h1>📝 Event Registration</h1>
+                <p>Fill out the form below to secure your spot at our community events</p>
+            </div>
+            
+            <!-- Selected Event Info -->
+            <div id="selectedEventInfo" class="selected-event-info" style="display: none;">
+                <h3 id="selectedEventName">Event Name</h3>
+                <p class="event-detail" id="selectedEventDate">📅 Date: </p>
+                <p class="event-detail" id="selectedEventLocation">📍 Location: </p>
+                <p class="event-detail" id="selectedEventSeats">🎟️ Available Seats: </p>
+            </div>
+            
+            <!-- Registration Form -->
+            <form id="registrationForm" class="registration-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required autofocus>
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890" required onblur="validatePhoneNumber()">
+                        <span class="error-message" id="phoneError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age Group</label>
+                        <select id="age" name="age">
+                            <option value="18-25">18-25 years</option>
+                            <option value="26-35">26-35 years</option>
+                            <option value="36-50">36-50 years</option>
+                            <option value="50+">50+ years</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventSelect">Select Event *</label>
+                    <select id="eventSelect" name="eventId" required onchange="updateSelectedEventInfo()">
+                        <option value="">-- Choose an event --</option>
+                    </select>
+                    <span class="event-fee" id="eventFeeDisplay"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dietary">Dietary Requirements</label>
+                    <select id="dietary" name="dietary">
+                        <option value="none">None</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="gluten-free">Gluten-Free</option>
+                        <option value="halal">Halal</option>
+                        <option value="kosher">Kosher</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests / Notes</label>
+                    <textarea id="specialRequests" name="message" rows="3" placeholder="Any special requirements or questions?" onkeyup="updateCharCount()"></textarea>
+                    <small id="charCount">0 / 500 characters</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="termsCheckbox" required>
+                        I agree to the <a href="#" onclick="alert('Terms and conditions would go here'); return false;">terms and conditions</a> *
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                    🎟️ Complete Registration
+                </button>
+                
+                <output id="formOutput" class="form-output"></output>
+            </form>
+            
+            <div style="text-align: center;">
+                <a href="index.html" class="back-link">← Back to Events</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Community Event Portal | Bringing Neighbors Together</p>
+    </footer>
+
+    <script src="events-data.js"></script>
+    <script>
+        // Get URL parameters
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+        
+        // Pre-selected event ID from URL
+        const preselectedEventId = getUrlParameter('eventId');
+        
+        // Populate event dropdown
+        function populateEventDropdown() {
+            const eventSelect = document.getElementById('eventSelect');
+            if (!eventSelect) return;
+            
+            eventSelect.innerHTML = '<option value="">-- Choose an event --</option>';
+            
+            communityEvents.forEach(event => {
+                if (isUpcomingEvent(event.date) && event.availableSeats > 0) {
+                    const option = document.createElement('option');
+                    option.value = event.id;
+                    option.textContent = `${event.name} - ${event.city} (${event.availableSeats} seats left)`;
+                    option.dataset.date = event.date;
+                    option.dataset.city = event.city;
+                    option.dataset.seats = event.availableSeats;
+                    option.dataset.category = event.category;
+                    eventSelect.appendChild(option);
+                }
+            });
+            
+            // Preselect event if ID was passed
+            if (preselectedEventId) {
+                eventSelect.value = preselectedEventId;
+                updateSelectedEventInfo();
+            }
+        }
+        
+        // Update selected event info display
+        function updateSelectedEventInfo() {
+            const eventSelect = document.getElementById('eventSelect');
+            const selectedOption = eventSelect.options[eventSelect.selectedIndex];
+            const infoDiv = document.getElementById('selectedEventInfo');
+            const feeDisplay = document.getElementById('eventFeeDisplay');
+            
+            if (eventSelect.value && selectedOption && selectedOption.value) {
+                const event = communityEvents.find(e => e.id === parseInt(eventSelect.value));
+                
+                if (event) {
+                    document.getElementById('selectedEventName').textContent = event.name;
+                    document.getElementById('selectedEventDate').innerHTML = `📅 ${new Date(event.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} at ${event.time}`;
+                    document.getElementById('selectedEventLocation').innerHTML = `📍 ${event.city}`;
+                    document.getElementById('selectedEventSeats').innerHTML = `🎟️ ${event.availableSeats} seats available`;
+                    infoDiv.style.display = 'block';
+                    
+                    // Show fee
+                    const fees = { Tech: "$25", Music: "$40", Workshop: "$15", Conference: "$50" };
+                    feeDisplay.innerHTML = `💰 Registration Fee: ${fees[event.category] || "$20"} per person`;
+                    feeDisplay.style.color = "#38a169";
+                    feeDisplay.style.fontWeight = "bold";
+                    feeDisplay.style.display = "block";
+                    feeDisplay.style.marginTop = "0.5rem";
+                }
+            } else {
+                infoDiv.style.display = 'none';
+                feeDisplay.innerHTML = "";
+            }
+        }
+        
+        // Phone validation
+        function validatePhoneNumber() {
+            const phoneInput = document.getElementById('phone');
+            const phoneError = document.getElementById('phoneError');
+            const phone = phoneInput?.value;
+            
+            const phoneRegex = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
+            
+            if (phone && phone.trim() !== "" && !phoneRegex.test(phone)) {
+                phoneError.textContent = "Please enter a valid phone number (e.g., 123-456-7890)";
+                return false;
+            } else {
+                phoneError.textContent = "";
+                return true;
+            }
+        }
+        
+        // Character count
+        function updateCharCount() {
+            const textarea = document.getElementById('specialRequests');
+            const charCount = document.getElementById('charCount');
+            
+            if (textarea && charCount) {
+                const count = textarea.value.length;
+                charCount.textContent = `${count} / 500 characters`;
+                if (count > 500) {
+                    charCount.style.color = "red";
+                    textarea.value = textarea.value.substring(0, 500);
+                } else {
+                    charCount.style.color = "#718096";
+                }
+            }
+        }
+        
+        // Handle form submission
+        function handleRegistration(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('fullName')?.value;
+            const email = document.getElementById('email')?.value;
+            const phone = document.getElementById('phone')?.value;
+            const eventId = document.getElementById('eventSelect')?.value;
+            const dietary = document.getElementById('dietary')?.value;
+            const specialRequests = document.getElementById('specialRequests')?.value;
+            const termsChecked = document.getElementById('termsCheckbox')?.checked;
+            
+            // Validate
+            let isValid = true;
+            
+            if (!name || name.trim().length < 2) {
+                document.getElementById('nameError').textContent = "Please enter a valid name (min 2 characters)";
+                isValid = false;
+            } else {
+                document.getElementById('nameError').textContent = "";
+            }
+            
+            if (!email || !email.includes('@')) {
+                document.getElementById('emailError').textContent = "Please enter a valid email address";
+                isValid = false;
+            } else {
+                document.getElementById('emailError').textContent = "";
+            }
+            
+            if (!validatePhoneNumber()) {
+                isValid = false;
+            }
+            
+            if (!eventId) {
+                alert("Please select an event");
+                isValid = false;
+            }
+            
+            if (!termsChecked) {
+                alert("Please agree to the terms and conditions");
+                isValid = false;
+            }
+            
+            if (isValid) {
+                const selectedEvent = communityEvents.find(e => e.id === parseInt(eventId));
+                
+                if (selectedEvent && selectedEvent.availableSeats > 0) {
+                    // Decrement seats
+                    selectedEvent.availableSeats--;
+                    
+                    // Add registration
+                    const registration = addRegistration(name, email, phone, selectedEvent.id, selectedEvent.name, selectedEvent.category);
+                    categoryTracker.increment(selectedEvent.category);
+                    
+                    // Show success message
+                    const output = document.getElementById('formOutput');
+                    output.innerHTML = `
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem;">✅</div>
+                            <h3>Registration Successful!</h3>
+                            <p><strong>${name}</strong>, you're registered for <strong>${selectedEvent.name}</strong></p>
+                            <p>A confirmation email has been sent to <strong>${email}</strong></p>
+                            <p>Registration ID: <strong>#${registration.id}</strong></p>
+                            <p style="margin-top: 1rem;">Dietary preference: ${dietary}</p>
+                            <hr style="margin: 1rem 0;">
+                            <button onclick="window.location.href='index.html'" class="btn-primary">← Back to Events</button>
+                            <button onclick="window.location.reload()" class="btn-small" style="margin-left: 0.5rem;">Register for Another Event</button>
+                        </div>
+                    `;
+                    
+                    // Clear form (but keep success message)
+                    document.getElementById('registrationForm').querySelectorAll('input, select, textarea').forEach(field => {
+                        if (field.id !== 'formOutput') {
+                            if (field.type !== 'checkbox') field.value = '';
+                            else field.checked = false;
+                        }
+                    });
+                    
+                    // Update dropdown
+                    populateEventDropdown();
+                    
+                    console.log(`✅ Registration complete! Total: ${getAllRegistrations().length}`);
+                    
+                } else {
+                    alert("Sorry, this event is now full!");
+                }
+            }
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            populateEventDropdown();
+            
+            const form = document.getElementById('registrationForm');
+            if (form) {
+                form.addEventListener('submit', handleRegistration);
+            }
+            
+            // Add rating stars if on feedback section
+            const stars = document.querySelectorAll('.star');
+            if (stars.length) {
+                stars.forEach(star => {
+                    star.addEventListener('click', function() {
+                        const rating = parseInt(this.dataset.rating);
+                        document.getElementById('ratingValue').value = rating;
+                        stars.forEach((s, index) => {
+                            if (index < rating) {
+                                s.classList.add('active');
+                                s.style.color = '#f6ad55';
+                            } else {
+                                s.classList.remove('active');
+                                s.style.color = '#cbd5e0';
+                            }
+                        });
+                    });
+                });
+            }
+        });
+        
+        // Make functions global
+        window.validatePhoneNumber = validatePhoneNumber;
+        window.updateCharCount = updateCharCount;
+        window.updateSelectedEventInfo = updateSelectedEventInfo;
+    </script>
+</body>
+</html>
