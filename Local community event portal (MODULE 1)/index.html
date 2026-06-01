@@ -86,7 +86,7 @@
             <div id="eventsContainer" class="events-grid"></div>
         </section>
 
-        <!-- Image Gallery Section with Realistic Event Images -->
+        <!-- Image Gallery Section -->
         <section id="gallery">
             <div class="section-header gradient-bg">
                 <h2>🖼️ Past Event Gallery - India</h2>
@@ -190,7 +190,7 @@
             </div>
         </section>
 
-        <!-- VIDEO SECTION - YouTube embeds (always reliable) -->
+        <!-- VIDEO SECTION - Local MP4 files -->
         <section id="videoSection">
             <div class="section-header gradient-bg">
                 <h2>🎬 Event Highlights</h2>
@@ -200,16 +200,12 @@
                 <!-- Video 1 - Marathon -->
                 <div class="video-container">
                     <h3>🏃 Mumbai Charity Marathon 2024</h3>
-                    <div class="video-embed-wrapper">
-                        <iframe
-                            src="https://www.youtube.com/embed/LXb3EKWsInQ?rel=0&modestbranding=1"
-"
-                            title="Mumbai Charity Marathon 2024 Highlights"
-                            frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen>
-                        </iframe>
-                    </div>
+                    <video id="marathonVideo" width="100%" controls poster="https://images.pexels.com/photos/235922/pexels-photo-235922.jpeg?w=600&fit=crop" oncanplay="showMarathonVideoReady()">
+                        <source src="videos/marathon.mp4" type="video/mp4">
+                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div id="marathonVideoMsg" class="video-message"></div>
                     <div class="video-caption">
                         <p>2,500+ runners &nbsp;•&nbsp; ₹25 Lakhs raised &nbsp;•&nbsp; 50+ corporate partners</p>
                     </div>
@@ -218,15 +214,12 @@
                 <!-- Video 2 - Tech Summit -->
                 <div class="video-container">
                     <h3>💻 Bengaluru Tech Summit 2024</h3>
-                    <div class="video-embed-wrapper">
-                        <iframe
-                            src="https://www.youtube.com/embed/LXb3EKWsInQ?rel=0&modestbranding=1"
-                            title="Bengaluru Tech Summit 2024 Highlights"
-                            frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen>
-                        </iframe>
-                    </div>
+                    <video id="techVideo" width="100%" controls poster="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?w=600&fit=crop" oncanplay="showTechVideoReady()">
+                        <source src="videos/techsummit.mp4" type="video/mp4">
+                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFunflies.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div id="techVideoMsg" class="video-message"></div>
                     <div class="video-caption">
                         <p>Keynote speeches &nbsp;•&nbsp; Startup pitches &nbsp;•&nbsp; Networking &nbsp;•&nbsp; Awards</p>
                     </div>
@@ -261,7 +254,40 @@
     <script src="mock-api.js"></script>
     <script src="events-data.js"></script>
     <script src="main.js"></script>
-    
     <script src="sql-simulation.js"></script>
+    
+    <!-- Video event handlers -->
+    <script>
+        function showMarathonVideoReady() {
+            const msgDiv = document.getElementById('marathonVideoMsg');
+            if (msgDiv) {
+                msgDiv.innerHTML = "🏃 Marathon video is ready! Watch the incredible journey of our runners.";
+                msgDiv.style.background = "rgba(16, 185, 129, 0.15)";
+                msgDiv.style.padding = "0.75rem";
+                msgDiv.style.borderRadius = "12px";
+                setTimeout(() => {
+                    msgDiv.style.opacity = "0";
+                    setTimeout(() => msgDiv.innerHTML = "", 3000);
+                }, 3000);
+            }
+        }
+        
+        function showTechVideoReady() {
+            const msgDiv = document.getElementById('techVideoMsg');
+            if (msgDiv) {
+                msgDiv.innerHTML = "💻 Tech Summit video is ready! See the future of technology in India.";
+                msgDiv.style.background = "rgba(16, 185, 129, 0.15)";
+                msgDiv.style.padding = "0.75rem";
+                msgDiv.style.borderRadius = "12px";
+                setTimeout(() => {
+                    msgDiv.style.opacity = "0";
+                    setTimeout(() => msgDiv.innerHTML = "", 3000);
+                }, 3000);
+            }
+        }
+        
+        window.showMarathonVideoReady = showMarathonVideoReady;
+        window.showTechVideoReady = showTechVideoReady;
+    </script>
 </body>
 </html>
